@@ -26,7 +26,6 @@ class SettingsViewModel @Inject constructor(
         val NOTIFICATION_ENABLED = booleanPreferencesKey("notification_enabled")
         val NOTIFICATION_HOUR = intPreferencesKey("notification_hour")
         val NOTIFICATION_MINUTE = intPreferencesKey("notification_minute")
-        val AI_API_KEY = stringPreferencesKey("ai_api_key")
         val THEME_MODE = stringPreferencesKey("theme_mode")
     }
 
@@ -41,7 +40,6 @@ class SettingsViewModel @Inject constructor(
                         notificationEnabled = prefs[NOTIFICATION_ENABLED] ?: true,
                         notificationHour = prefs[NOTIFICATION_HOUR] ?: 21,
                         notificationMinute = prefs[NOTIFICATION_MINUTE] ?: 0,
-                        aiApiKey = prefs[AI_API_KEY] ?: "",
                         themeMode = prefs[THEME_MODE] ?: ThemeMode.SYSTEM.name
                     )
                 }
@@ -65,14 +63,6 @@ class SettingsViewModel @Inject constructor(
                 prefs[NOTIFICATION_MINUTE] = minute
             }
             if (_uiState.value.notificationEnabled) scheduleNotification()
-        }
-    }
-
-    fun setAiApiKey(apiKey: String) {
-        viewModelScope.launch {
-            context.dataStore.edit { prefs ->
-                prefs[AI_API_KEY] = apiKey
-            }
         }
     }
 
@@ -124,6 +114,5 @@ data class SettingsUiState(
     val notificationEnabled: Boolean = true,
     val notificationHour: Int = 21,
     val notificationMinute: Int = 0,
-    val aiApiKey: String = "",
     val themeMode: String = ThemeMode.SYSTEM.name
 )
