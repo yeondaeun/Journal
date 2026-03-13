@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Journal</string>
+    <string name="notification_channel_name">일기 알림</string>
+    <string name="notification_channel_description">매일 일기 작성을 위한 알림</string>
+    <string name="notification_title">오늘의 일기</string>
+    <string name="notification_default_message">오늘 하루는 어떠셨나요? 소중한 순간을 기록해 보세요 📝</string>
+</resources>
